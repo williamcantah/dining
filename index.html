@@ -1,0 +1,1406 @@
+<!DOCTYPE html>
+<html lang="" xml:lang="">
+  <head>
+    <title>Data Literacy and Mining</title>
+    <meta charset="utf-8" />
+    <meta name="author" content="William Godfred Cantah (Ph.D)" />
+    <meta name="date" content="2025-11-18" />
+    <script src="libs/header-attrs-2.30/header-attrs.js"></script>
+    <link href="libs/remark-css-0.0.1/default.css" rel="stylesheet" />
+    <link href="libs/panelset-0.3.0/panelset.css" rel="stylesheet" />
+    <script src="libs/panelset-0.3.0/panelset.js"></script>
+    <script src="libs/kePrint-0.0.1/kePrint.js"></script>
+    <link href="libs/lightable-0.0.1/lightable.css" rel="stylesheet" />
+    <link rel="stylesheet" href="css/style2_ucc_embedded.css" type="text/css" />
+    <link rel="stylesheet" href="css/rutgers-fonts.css" type="text/css" />
+  </head>
+  <body>
+    <textarea id="source">
+
+
+
+
+
+
+
+class: title-slide, middle
+background-image: url(fig/pg.png)
+background-position:center
+background-size: contain
+
+# **Data Literacy and Mining**
+### Lecture Notes 2025
+### 
+
+.directorate[
+William Godfred Cantah (Ph.D) &lt;br&gt;
+Department of Data Science and Economic Policy &lt;br&gt;
+School of Economics, UCC
+]
+
+
+---
+layout: true
+background-image: url(fig/pg.png)
+background-size: contain
+background-position: center
+
+
+---
+layout: true
+background-image: url(fig/pg.png)
+background-size: contain
+background-position: center
+---
+---
+class: inverse center middle
+
+# &lt;p style="font-size:60px; font-weight:bold"&gt;Course Outline
+
+---
+
+layout: true
+background-image: url(fig/pg.png)
+background-size: contain
+background-position: center
+---
+
+# Week by Week Course Outline
+
+&lt;div style= "font-size: 26px;"&gt;
+
+.pull-left[
+
+- Week 1 – Introduction to Data Literacy and Mining
+
+- Week 2 – Data Fundamentals – Types, Quality and Ethics
+
+- Week 3 – Data Preprocessing &amp; Exploratory Data Analysis (EDA)
+
+- Week 4 – Supervised Learning: Classification I (Decision Trees)
+
+- Week 5 — Supervised Learning: Classification II (KNN, Naïve Bayes)
+
+- Week 6 — Supervised Learning: Regression 
+]
+
+.pull-right[
+- Week 7 — Model Evaluation &amp; Improvement
+
+- Week 8 — Unsupervised Learning: Clustering
+
+- Week 9 — Unsupervised Learning: Association Rules
+
+- Week 10 — Special Topic: Introduction to Text Mining
+
+- Week 11 — Data Visualization &amp; Communication
+
+- Week 12 — Wrap-Up &amp; Capstone Presentations
+]
+
+---
+class: inverse center middle
+
+# &lt;p style="font-size:60px; font-weight:bold"&gt;Getting Started with R and RStudio
+
+
+---
+
+# Step 1: Downloading R
+&lt;div style= "font-size: 30px;"&gt;
+.pull-left[
+- Open your browser and go to: https://www.r-project.org
+
+- Click the CRAN link, then choose a mirror close to your location.
+
+- Select the installer for your operating system (Windows, macOS, or Linux).
+
+]
+.pull-right[
+.center[&lt;img src="img/R1.png" width="100%"/&gt;]
+
+]
+
+
+
+
+---
+
+# Step 2: Installing R
+&lt;div style= "font-size: 30px;"&gt;
+.pull-left[
+- Locate the downloaded R installer file in your Downloads folder.
+
+- Double-click the file and follow the installation wizard steps.
+
+- Accept default options (Next → Next → Finish) to complete installation.
+
+
+]
+.pull-right[
+.center[&lt;img src="img/R2.png" width="100%"/&gt;]
+
+]
+
+
+
+---
+
+# Step 3: Downloading RStudio Desktop
+&lt;div style= "font-size: 30px;"&gt;
+.pull-left[
+
+- Go to Posit’s website: https://posit.co/downloads/ and find RStudio downloads.
+
+- Choose the free RStudio Desktop (open-source) edition.
+
+- Download the installer that matches your operating system.
+
+
+]
+.pull-right[
+.center[&lt;img src="img/R3.png" width="100%"/&gt;]
+
+]
+
+---
+
+# Step 4: Installing RStudio
+&lt;div style= "font-size: 30px;"&gt;
+.pull-left[
+
+- Open the downloaded RStudio installer file.
+
+- Follow the setup wizard, keeping the default options.
+
+- After installation, look for the RStudio icon on your desktop or in Applications.
+
+
+
+]
+.pull-right[
+.center[&lt;img src="img/R4.png" width="100%"/&gt;]
+]
+
+---
+
+# Step 4: Installing RStudio
+&lt;div style= "font-size: 30px;"&gt;
+.pull-left[
+
+- Source pane (top-left): where you write and edit R scripts.
+
+- Console pane (bottom-left): where R executes commands and prints results.
+
+- Environment &amp; History (top-right): shows objects and previous commands.
+
+- Files, Plots, Packages, Help (bottom-right): tools, graphics, libraries, and documentation.
+
+
+
+
+]
+.pull-right[
+.center[&lt;img src="img/R5.png" width="100%"/&gt;]
+]
+
+
+---
+class: inverse center middle
+
+# &lt;p style="font-size:60px; font-weight:bold"&gt;Introduction to Data Literacy and Mining
+
+
+---
+
+# Overview of Data Literacy
+
+&lt;div style= "font-size: 30px;"&gt;
+
+--
+
+- .my-coral[Data literacy] is the combination of skills and mindsets that enables individuals to find insights and meaning within their data, empowering effective, data‑informed decision‑making. 
+
+&lt;br&gt;
+
+--
+
+- Data literacy is the capacity to read, work with, analyse and communicate with data; to understand where data come from, what they represent, and their quality and limits; and to use evidence ethically for decisions. 
+
+&lt;br&gt;
+
+--
+
+- It combines interpretation, statistical/numerical reasoning, visualization, and critical evaluation of claims so insights can be communicated clearly to varied audiences, with attention to context, privacy.
+
+
+
+---
+
+# Components of Data Literacy
+
+&lt;div style= "font-size: 30px;"&gt;
+
+--
+
+.center[&lt;img src="img/components.png" width="80%"/&gt;]
+
+---
+# Data Literacy Competence Model
+
+.panelset[
+.panel[.panel-name[Foundational Data Skills]
+
+.center[&lt;img src="img/DLCs1.png" width="70%"/&gt;]
+]
+
+.panel[.panel-name[Applied Data Skills]
+
+.center[&lt;img src="img/DLCs2.png" width="70%"/&gt;]
+]
+
+
+.panel[.panel-name[Data Literacy in Practice]
+
+.center[&lt;img src="img/DLP.png" width="66%"/&gt;]
+]
+]
+]
+
+---
+# Interpreting and Communicating with Data
+&lt;div style= "font-size: 26px;"&gt;
+
+--
+
+- .my-coral[Start with the question and context]
+
+  - Anchor every analysis in a clear decision question and audience need. 
+  
+  - Define terms, units, and time horizons up front so interpretations are comparable and meaningful across stakeholders and use cases. 
+  
+  - Clarify what the data represent—and what they don’t.
+
+--
+
+- .my-coral[Establish provenance and credibility]
+
+  - Explain where the data come from, how they were collected, and known limitations. 
+  
+  - Describe sampling frames, response rates, and processing steps so users can judge fitness for purpose before trusting patterns or conclusions. 
+  
+  - Transparency prevents misuse and overclaiming.
+
+
+---
+# Interpreting and Communicating with Data
+&lt;div style= "font-size: 26px;"&gt;
+
+--
+
+- .my-coral[Assess data quality before analysis]
+
+  - Identify missingness, inconsistency, outliers, and measurement error; document how you addressed them.
+  
+  - Poor quality can invert findings or exaggerate effects, so describe cleaning decisions and their impact on uncertainty and bias in plain language.
+  
+
+--
+
+- .my-coral[Use exploratory analysis to frame interpretation]
+
+  - Summarise distributions, compare groups, and look for plausible mechanisms—not just differences. 
+  
+  - Pair numeric summaries with visuals and narrative that explain what the viewer should take away and how it links to the decision question.
+
+
+---
+# Interpreting and Communicating with Data
+&lt;div style= "font-size: 26px;"&gt;
+
+--
+
+- .my-coral[Choose the right chart for the relationship]
+
+  - Match visuals to intent (change over time, part-to-whole, correlation, distribution). 
+  
+  - Use established “visual vocabulary” to avoid misleading encodings and to surface structure that tables alone may hide. Label clearly; simplify to reveal signal.
+
+--
+
+- .my-coral[Show uncertainty explicitly—don’t hide it]
+
+  - Whenever feasible, convey precision and variability (intervals, ranges, distributions) and explain what they mean for decisions. 
+  
+  - Avoid false certainty; tailor uncertainty displays to the audience and context, not just statistical convention.
+
+
+---
+# Interpreting and Communicating with Data
+&lt;div style= "font-size: 24px;"&gt;
+
+--
+
+- .my-coral[Interpret statistical evidence responsibly]
+
+  - Report effect sizes and intervals alongside p-values; avoid dichotomous “significant/non-significant” claims. 
+  
+  - Explain practical significance, assumptions, and sensitivity checks so readers understand robustness, not just hypothesis test outcomes.
+  
+
+--
+
+- .my-coral[Reduce cognitive load in visuals and text]
+
+  - Simplify graphics and narratives to highlight key takeaways. Use pre-attentive attributes (color, size, position) strategically to guide viewers through the story without overwhelming them with extraneous details.
+  
+  - Remove clutter, group related elements, and follow familiar patterns so viewers spend effort understanding meaning, not decoding layout. 
+  
+  - Use concise headlines and annotations that state the takeaway directly.
+
+
+---
+# Interpreting and Communicating with Data
+&lt;div style= "font-size: 24px;"&gt;
+
+--
+
+- .my-coral[Tell a data story: narrative + visuals + evidence.]
+
+  - Combine charts, text, and statistical evidence to create a coherent narrative that guides the audience through the analysis. 
+  
+  - Structure the story with a clear beginning (question/context), middle (analysis/findings), and end (implications/next steps).
+  
+  - Use transitions and signposting to help readers follow the logic and see how each piece fits into the overall argument.
+  
+  - Use purposeful titles and callouts to connect charts to decisions and motivate next steps
+
+--
+
+- .my-coral[Tailor message, medium, and depth to the audience]
+  - Calibrate technical detail, terminology, and visual complexity to stakeholder needs. 
+  - Provide layered outputs: an executive summary for decision-makers, appendices for analysts, and plain-language explanations for the broader public.
+
+
+---
+# Interpreting and Communicating with Data
+&lt;div style= "font-size: 24px;"&gt;
+
+--
+
+- .my-coral[Design for accessibility from the start]
+
+  - Ensure text alternatives for graphics, adequate contrast, readable labels, and keyboard/screen-reader compatibility. 
+  - Well-designed, accessible visuals improve comprehension for everyone and expand your audience.
+  - Use transitions and signposting to help readers follow the logic and see how each piece fits into the overall argument.
+
+--
+
+- .my-coral[Explain limitations, assumptions, and risks]
+
+  - Be transparent about data and analysis limitations, model assumptions, and potential biases. Discuss how these factors may affect interpretations and decisions.
+  
+  - Acknowledge uncertainty and alternative explanations to build trust and avoid overconfidence in findings.
+
+---
+# Interpreting and Communicating with Data
+&lt;div style= "font-size: 20px;"&gt;
+
+--
+
+- .my-coral[Document decisions and make results reproducible]
+
+  - Keep clear records of data sources, cleaning steps, analysis code, and visualization choices. Use version control and literate programming tools to enable others (and your future self) to reproduce and build on your work.
+  
+  - Reproducibility enhances credibility and facilitates collaboration across teams and stakeholders.
+  
+--
+
+- .my-coral[Use text to guide, not repeat, visuals]
+
+  - Let charts and graphs convey the data story; use text to highlight key insights, provide context, and explain implications. Avoid restating what’s already visible in the visuals.
+  
+  - Concise, focused text complements graphics and helps audiences grasp the main takeaways without redundancy.
+
+--
+
+- .my-coral[Close with decisions and next actions]
+
+  - End presentations and reports by linking findings back to the original decision question. Summarize implications, recommend actions, and outline next steps.
+  
+  - A clear call to action helps stakeholders translate data insights into informed decisions and meaningful change.
+  
+---
+# Overview of Data Mining
+&lt;div style= "font-size: 30px;"&gt;
+
+--
+
+- Data mining is the process of discovering patterns, correlations, trends, and useful information from large datasets using statistical, machine learning, and database techniques. It involves extracting knowledge from data to support decision-making and predictive analytics.
+
+--
+
+- Core tasks include classification and regression for prediction, clustering for segmentation, association rule discovery for affinities, and anomaly detection for rare events across domains.
+
+--
+
+- Data mining combines methods from statistics, machine learning, database systems, and domain expertise to uncover hidden insights in structured and unstructured data.
+
+--
+
+- The goal is to transform raw data into actionable knowledge that can inform business strategies, scientific research, and operational improvements.
+
+
+---
+# Data Mining Tasks
+&lt;div style= "font-size: 30px;"&gt;
+
+--
+.center[&lt;img src="img/DMTask.png" width="90%"/&gt;]
+
+---
+# CRoss Industry Standard Process for Data Mining (CRISP-DM)
+&lt;div style= "font-size: 30px;"&gt;
+
+--
+.center[&lt;img src="img/raw.png" width="70%"/&gt;]
+
+
+
+
+---
+# CRISP-DM
+&lt;div style= "font-size: 30px;"&gt;
+
+--
+.center[&lt;img src="img/CRIPS.png" width="90%"/&gt;]
+
+---
+# Data Mining vs Normal Statistical Analysis 
+
+&lt;div style= "font-size: 18px;"&gt;
+
+&lt;table class="table table-condensed table-striped table-hover" style="font-size: 23px; margin-left: auto; margin-right: auto;"&gt;
+ &lt;thead&gt;
+  &lt;tr&gt;
+   &lt;th style="text-align:left;"&gt; Primary goal &lt;/th&gt;
+   &lt;th style="text-align:left;"&gt; Traditional statistical analysis &lt;/th&gt;
+   &lt;th style="text-align:left;"&gt; Data mining &lt;/th&gt;
+  &lt;/tr&gt;
+ &lt;/thead&gt;
+&lt;tbody&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:left;padding:2px 4px; line-height:1.1;"&gt; Primary goal &lt;/td&gt;
+   &lt;td style="text-align:left;padding:2px 4px; line-height:1.1;"&gt; Explain relationships, test hypotheses, estimate effects (causal or associational). &lt;/td&gt;
+   &lt;td style="text-align:left;padding:2px 4px; line-height:1.1;"&gt; Predict outcomes, discover patterns/segments/associations for decisions. &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:left;padding:2px 4px; line-height:1.1;"&gt; Model philosophy &lt;/td&gt;
+   &lt;td style="text-align:left;padding:2px 4px; line-height:1.1;"&gt; Specify a stochastic/data-generating model; inference about parameters and uncertainty. &lt;/td&gt;
+   &lt;td style="text-align:left;padding:2px 4px; line-height:1.1;"&gt; Use algorithmic models (trees, ensembles, SVM, association rules) prioritizing predictive utility/pattern discovery. &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:left;padding:2px 4px; line-height:1.1;"&gt; Typical assumptions &lt;/td&gt;
+   &lt;td style="text-align:left;padding:2px 4px; line-height:1.1;"&gt; Parametric structure, distributional assumptions, identifiability. &lt;/td&gt;
+   &lt;td style="text-align:left;padding:2px 4px; line-height:1.1;"&gt; Fewer distributional assumptions; model selection driven by predictive performance. &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:left;padding:2px 4px; line-height:1.1;"&gt; Workflow &lt;/td&gt;
+   &lt;td style="text-align:left;padding:2px 4px; line-height:1.1;"&gt; Hypothesis formulation → model specification → estimation → inference/diagnostics. &lt;/td&gt;
+   &lt;td style="text-align:left;padding:2px 4px; line-height:1.1;"&gt; CRISP-DM lifecycle: business &amp;amp; data understanding → preparation → modeling → evaluation → deployment (iterative). &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:left;padding:2px 4px; line-height:1.1;"&gt; Validation &lt;/td&gt;
+   &lt;td style="text-align:left;padding:2px 4px; line-height:1.1;"&gt; p-values, confidence intervals, fit diagnostics. &lt;/td&gt;
+   &lt;td style="text-align:left;padding:2px 4px; line-height:1.1;"&gt; Hold-out/k-fold cross-validation, test sets; metrics like ROC-AUC, RMSE, lift. &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:left;padding:2px 4px; line-height:1.1;"&gt; Task scope &lt;/td&gt;
+   &lt;td style="text-align:left;padding:2px 4px; line-height:1.1;"&gt; Estimation, hypothesis tests, GLMs, designed experiments. &lt;/td&gt;
+   &lt;td style="text-align:left;padding:2px 4px; line-height:1.1;"&gt; Classification, regression, clustering, association rules, anomaly/sequence/text mining. &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:left;padding:2px 4px; line-height:1.1;"&gt; Output emphasis &lt;/td&gt;
+   &lt;td style="text-align:left;padding:2px 4px; line-height:1.1;"&gt; Coefficients, standard errors, effect sizes, interpretability. &lt;/td&gt;
+   &lt;td style="text-align:left;padding:2px 4px; line-height:1.1;"&gt; Predictive accuracy, actionable segments/rules, deployable pipelines. &lt;/td&gt;
+  &lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+
+
+---
+# Scoping Policy/Research Questions
+&lt;div style= "font-size: 27px;"&gt;
+
+--
+
+.my-coral[Engage Stakeholders &amp; Define Objectives]
+
+&lt;div style= "font-size: 20px;"&gt;
+- Begin by convening policymakers, domain experts, and end-users to articulate the overarching goal, *e.g., improving credit-risk assessment, evaluating healthcare interventions, or forecasting economic growth*.
+
+- Stakeholder interviews help surface implicit assumptions and prioritize use cases based on impact and feasibility.
+--
+
+&lt;div style= "font-size: 27px;"&gt;
+
+.my-coral[Problem Framing and Success Criteria]
+
+&lt;div style= "font-size: 20px;"&gt;
+- Translate high-level objectives into measurable questions. For instance, *“Which borrowers are most likely to default?” rather than “Improve lending decisions.”*
+
+- Define success metrics (accuracy, AUC, mean squared error, lift) in collaboration with stakeholders
+--
+
+&lt;div style= "font-size: 27px;"&gt;
+
+.my-coral[Data Audit &amp; Inventory]
+
+&lt;div style= "font-size: 20px;"&gt;
+- Catalog existing datasets—transaction logs, survey data, administrative records—and evaluate their quality (completeness, consistency, timeliness).
+-  Identify gaps requiring new data collection or third-party sources. Document data ownership, access constraints, and privacy considerations.
+
+
+---
+# Mapping Questions to Data-Mining Tasks
+&lt;div style= "font-size: 27px;"&gt;
+
+.center[&lt;img src="img/ts.png" width="100%"/&gt;]
+
+---
+class: inverse center middle
+
+# &lt;p style="font-size:60px; font-weight:bold"&gt;Data Fundamentals – Types, Quality and Ethic
+
+
+---
+# Data Types
+
+&lt;div style= "font-size: 26px;"&gt;
+
+.panelset[
+
+.panel[.panel-name[Structured]
+
+- Organised in fixed schemas and tabular structures; rows as records, columns as attributes.
+
+
+- Stored in relational databases or spreadsheets; supports SQL, ACID transactions, and efficient indexing.
+
+
+- Best for well‑defined entities; straightforward joins, aggregation, and supervised learning after minimal preprocessing.
+
+
+- .my-coral[Examples]: sales tables, patient registries, sensor tables sampled at fixed intervals.
+
+]
+.panel[.panel-name[Semi‑Structured]
+- Contains tags or markers to separate elements but lacks rigid schema; flexible and self-describing.
+
+- Formats like JSON, XML, and CSV; parsers extract fields for analysis.
+
+- Suitable for hierarchical data, nested records, and variable attributes; requires parsing and flattening before tabular analysis.
+
+- Requires parsing and normalization before mining; nested structures complicate joins.
+
+
+- .my-coral[Examples]: web server logs, social media posts with metadata, API responses.
+]
+
+
+.panel[.panel-name[UNS]
+
+**Unstructured Data**
+- Lacks predefined models or consistent structure; stored in native forms.
+
+- Includes text, emails, PDFs, images, audio, video, clickstreams.
+
+- Mining depends on feature extraction: NLP for text, computer vision for images and video.
+
+- High dimensionality and noise demand dimensionality reduction and robust storage.
+
+- .my-coral[Examples]: customer reviews, medical images, audio recordings of interviews.
+]
+
+.panel[.panel-name[Data]
+
+.pull-left[
+##### Qualitative Data
+
+- Non‑numeric, descriptive information capturing meanings, experiences, or categories.
+- Typical sources: interviews, open‑ended surveys, focus groups, documents.
+- Analysed via coding, thematic analysis, or content analysis; converted to features through encoding.
+- Complements quantitative data by adding context, nuance, and explanatory depth.
+
+]
+
+.pull-right[
+##### Quantitative Data
+
+- Numeric measurements enabling arithmetic operations and statistical modeling.
+- Can be discrete counts or continuous measures on interval or ratio scales.
+- Amenable to regression, time‑series analysis, and parametric inference.
+- Often standardized, transformed, or binned to meet model assumptions.
+
+
+]
+]
+
+.panel[.panel-name[DT]
+.center[&lt;img src="img/datatypes.png" width="70%"/&gt;]
+
+]
+
+.panel[.panel-name[SC1]
+.pull-left[
+.my-coral[**Nominal**]
+- Categories without intrinsic order; labels identify types.
+
+- Permitted operations: equality comparisons, mode, frequency counts, contingency analysis.
+
+- Examples: gender, blood type, product category.
+
+- Encode with one‑hot or embeddings before distance‑based modeling.
+
+]
+
+.pull-right[
+.my-coral[**Ordinal**]
+- Ranks with meaningful order but unknown interval sizes.
+
+- Use medians, percentiles, nonparametric tests; avoid arithmetic differences.
+
+- Examples: Likert responses, credit ratings, socioeconomic classes.
+
+- Consider monotonic transformations or ordinal logistic models.
+
+
+]
+]
+
+.panel[.panel-name[SC2]
+.pull-left[
+.my-coral[**Interval**]
+- Equal differences are meaningful; zero is arbitrary.
+
+- Addition and subtraction allowed; ratios meaningless.
+
+- Examples: Celsius temperature, calendar years, IQ scores.
+
+- Standardize, difference, or model changes; avoid ratio interpretations.
+
+
+]
+
+.pull-right[
+.my-coral[**Ratio**]
+
+- Equal intervals with a true zero enabling meaningful ratios.
+
+- All arithmetic operations valid; geometric means and coefficient of variation applicable.
+
+- Examples: income, weight, duration, counts.
+
+- Log transforms often stabilize variance and interpret elasticity.
+
+
+]
+]
+
+.panel[.panel-name[PI]
+### Pratical Implications
+
+- Data type determines valid transformations, similarity metrics, and model choices.
+
+- Structured feeds classical ML; semi‑structured needs parsers; unstructured requires feature engineering.
+
+- Measurement scales govern encoding, modeling families, and evaluation strategies.
+
+- Mixed‑type datasets benefit from hybrid similarities, specialized losses, and ensembles.
+
+]
+
+]
+
+---
+#Features, Instances, Labels &amp; Noise
+&lt;div style= "font-size: 24px;"&gt;
+.panelset[
+.panel[.panel-name[Features]
+- .my-coral[Features] (also called attributes, variables, or predictors) are individual measurable properties or characteristics of a phenomenon being observed.
+
+- .my-coral[Features] measures properties describing instances: numeric, categorical, ordinal, text, or learned embeddings. 
+
+- .my-coral[Examples]: In a dataset of houses, features could include size (square footage), number of bedrooms, location, age of the house, and price.
+
+- .my-coral[Role]: Features serve as input variables for machine learning algorithms to learn patterns and make predictions.
+
+- Feature columns feed algorithms; preprocessing aligns distributions, scales, and encodings with estimator assumptions and distance measures.
+
+]
+.panel[.panel-name[Feature Engineering]
+- .my-coral[Feature Engineering] is the process of using domain knowledge to select, modify, or create new features from raw data to improve model performance.
+
+- .my-coral[Techniques]: include normalization, encoding categorical variables, creating interaction terms, dimensionality reduction, and extracting features from unstructured data (e.g., text embeddings).
+
+- .my-coral[Importance]: Well-engineered features can significantly enhance the predictive power of machine learning models.
+
+- Effective feature engineering requires understanding both the data and the algorithms being used, as different models may benefit from different types of features.
+
+- .my-coral[Examples]: Creating a "age" feature from a "date of birth" column, or extracting keywords from text data.
+
+
+]
+
+.panel[.panel-name[Instances]
+- .my-coral[Instances] (also called samples, records, or observations) are individual data points or examples in a dataset.
+
+- .my-coral[Instances] represent specific occurrences of the phenomenon being studied, characterized by a set of feature values.
+
+- .my-coral[Examples]: In a dataset of houses, each instance would represent a specific house with its associated features (size, number of bedrooms, location, etc.).
+
+- Instances may be i.i.d., sequential observations with time dependence, repeated measures within panels, or graph‑linked entities. Structure determines valid splits, admissible features, and appropriate estimators.
+
+- .my-coral[Role]: Instances serve as the data points that machine learning algorithms learn from to identify patterns and make predictions.
+
+]
+.panel[.panel-name[Labels]
+
+- .my-coral[Labels] (also called target variables or outcomes) are the values that machine learning models aim to predict or classify.
+- .my-coral[Labels] represent the ground truth or desired output associated with each instance in supervised learning tasks.
+- .my-coral[Examples]: In a dataset of houses, the label could be the price of the house (for regression tasks) or whether the house sold within 30 days (for classification tasks).
+
+- Labels guide supervised learning; their quality, balance, and noise levels critically impact model training and evaluation.
+- .my-coral[Role]: Labels provide the reference for evaluating model performance and guiding learning during training.
+
+- .my-coral[Examples]: Binary labels (spam vs. not spam), multi-class labels (types of flowers), or continuous labels (house prices).
+
+]
+.panel[.panel-name[Noise]
+- .my-coral[Noise] refers to random or irrelevant variations in data that do not represent the underlying signal or patterns.
+- .my-coral[Sources of Noise]: Measurement errors, data entry mistakes, environmental factors, or inherent variability in the phenomenon being observed.
+- .my-coral[Impact of Noise]: Noise can obscure true patterns, reduce model accuracy, and lead to overfitting if not properly managed.
+
+- .my-coral[Mitigation Strategies]: Data cleaning, outlier detection, robust modeling techniques, and regularization methods can help reduce the impact of noise on model performance.
+
+- .my-coral[Examples]: In a dataset of sensor readings, noise could be random fluctuations in measurements due to environmental interference.
+
+- Understanding and managing noise is crucial for building reliable and accurate machine learning models.
+
+
+]
+.panel[.panel-name[Outliers]
+- .my-coral[Outliers] are data points that significantly deviate from the majority of observations in a dataset.
+
+- .my-coral[Causes of Outliers]: Measurement errors, data entry mistakes, rare events, or genuine variability in the phenomenon being studied.
+
+- .my-coral[Impact of Outliers]: Outliers can skew statistical analyses, distort model training, and lead to misleading conclusions if not properly addressed.Outliers distort means, variances, correlations, and distance‑based models
+
+- .my-coral[Detection Methods]: Statistical tests, visualization techniques (e.g., box plots), and distance-based methods can help identify outliers in data.
+
+- .my-coral[Handling Strategies]: Depending on the context, outliers may be removed, transformed, or treated with robust modeling techniques to mitigate their impact on analysis.
+
+
+]
+]
+
+---
+# Overview of Data Quality
+&lt;div style= "font-size: 30px;"&gt;
+--
+
+- Data quality refers to the overall condition of a dataset, encompassing various attributes that determine its fitness for use in analysis and decision-making.
+
+--
+
+- It describes whether data is fit for purpose: accurate, complete, consistent, valid, timely, and unique. High-quality data leads to reliable insights, while poor-quality data can mislead and result in erroneous conclusions.It weakens analysis, decisions, compliance, and public trust
+
+--
+
+- Quality is not abstract; it shows up as broken joins, wrong totals, unreliable models, frustrated users, and slow firefighting. Good pipelines prevent issues early rather than patching later.
+
+--
+
+- Ensuring data quality involves systematic processes for data collection, cleaning, validation, and monitoring throughout the data lifecycle.
+
+--
+
+- Investing in data quality pays off with better decisions, operational efficiency, regulatory compliance, and stakeholder confidence.
+
+---
+# Dimensions of Data Quality
+&lt;div style= "font-size: 30px;"&gt;
+
+
+.center[&lt;img src="img/dq.png" width="80%"/&gt;]
+
+---
+# Common Data Quality Issues
+
+&lt;div style= "font-size: 26px;"&gt;
+
+.center[&lt;img src="img/dqi.png" width="80%"/&gt;]
+
+---
+# Data Quality Management Process
+&lt;div style= "font-size: 30px;"&gt;
+
+.center[&lt;img src="img/dqmp.png" width="80%"/&gt;]
+
+---
+# Missingness
+&lt;div style= "font-size: 26px;"&gt;
+
+--
+- Missing data occurs when no value is stored for a variable in an observation. It can arise from nonresponse, data entry errors, or system glitches.
+
+--
+
+- Missing values hide information and can bias results if the absence relates to the outcome or predictors. Understanding why values are missing guides the correct remedy.
+--
+
+- Types of missingness:
+
+  - .my-coral[MCAR (Missing Completely at Random)]: Missingness is unrelated to any data, observed or unobserved. E.g., random survey nonresponse.
+
+  - .my-coral[MAR (Missing at Random)]: Missingness relates to observed data but not the missing values themselves. E.g., income missing more for younger respondents.
+
+  - .my-coral[NMAR (Not Missing at Random)]: Missingness depends on the unobserved value itself. E.g., high earners less likely to report income.
+
+---
+# Missingness
+&lt;div style= "font-size: 22px;"&gt;
+.pull-left[
+
+**Diagnosing Missingness**
+
+- Visualize patterns of missingness with heatmaps, bar plots, or matrix plots to identify systematic gaps.
+
+
+- Start with a missingness map and simple counts by variable, time, and group. Look for patterns, blocks, or correlations with other fields that indicate non‑random absence.
+
+
+- Statistical checks help: compare distributions for missing versus observed groups; consider Little’s MCAR test; and document suspected mechanism for each key variable before choosing methods.
+
+]
+
+.pull-right[
+
+**Handling Missingness**
+
+- For MCAR, simple methods like listwise deletion or mean imputation may suffice.
+
+- For MAR, consider multiple imputation, regression imputation, or model-based approaches that leverage observed data to predict missing values.
+
+- For NMAR, sensitivity analyses or specialized models (e.g., selection models) may be necessary, as assumptions about missingness cannot be verified from the data alone.
+
+- Always assess how different handling methods affect results and document decisions transparently.
+
+- .my-coral[Techniques]: Deletion, mean/mode imputation, regression imputation, multiple imputation, model-based methods.
+
+- Always assess how different handling methods affect results and document decisions transparently.
+
+]
+
+---
+#Inconsistency 
+&lt;div style= "font-size: 26px;"&gt;
+
+--
+
+- Inconsistent data disagrees with itself or its rules: conflicting genders across systems, impossible dates, mismatched codes to descriptions, or the same entity with different spellings and identifiers.
+
+--
+
+- Inconsistencies arise from data entry errors, integration of multiple sources, or evolving definitions. They undermine trust and analysis validity.
+
+--
+
+- Database integrity rules catch many issues: referential integrity prevents orphan foreign keys; functional dependencies ensure attributes derive consistently from keys; domain constraints restrict values to allowed sets.
+
+--
+
+- Units and formats: kilograms recorded as pounds in some rows; dates mixed as day‑month and month‑day. Code lists drift when agencies revise categories without synchronized updates.
+
+--
+
+- Detect with data profiling and rules: uniqueness checks, referential integrity, allowed values, regex format checks, and cross‑field validations like start date before end date, age matching birth year.
+
+---
+# Fixing inconsistency
+&lt;div style= "font-size: 30px;"&gt;
+--
+
+- Standardization: Convert units, formats, and codes to a common standard across datasets.
+
+--
+
+- Standardize representations: canonical units, normalized dates, controlled vocabularies, and a single source of truth for reference data. 
+
+--
+
+- Record the mapping logic and any unresolved exceptions.
+
+--
+
+- Use master data management and deduplication to merge duplicates safely. 
+
+--
+
+- Maintain change logs so downstream users know when codes or definitions changed and can interpret time trends correctly.
+
+---
+# Errors — measurement and transcription
+&lt;div style= "font-size: 25px;"&gt;
+
+--
+
+- Measurement error is the gap between a recorded value and the truth. 
+
+--
+
+- It can be random noise from instruments or systematic shifts from mis‑calibration or biased procedures.
+
+--
+
+- Transcription errors occur during entry or transformation: extra zeros, swapped digits, wrong decimal points, or unintended truncation. 
+
+--
+
+- Such errors create spurious outliers, wrong totals, and faulty model training.
+
+--
+
+### Preventing and detecting errors
+
+  - Prevent at the source: input validation, range checks, required fields, dropdown lists, and referential integrity. Automate schema checks and stop‑the‑line alerts in ingestion pipelines.
+  
+  - Detect with profiling dashboards, duplicate detection, regex and checksum rules, anomaly detection, and reconciliation against external totals. Always document fixes and keep a read‑only copy of raw data.
+  
+
+
+---
+# Basics of Cleaning and Preprocessing(BCP)
+&lt;div style= "font-size: 24px;"&gt;
+.panelset[
+.panel[
+.panel-name[BCP-1]
+## Why Clean and Preprocess Data?
+- Raw data is often messy, incomplete, and inconsistent, which can lead to inaccurate analyses and misleading results.
+
+- Cleaning ensures data is fit for purpose: accurate, complete, consistent, valid, timely, and unique. 
+
+- Better quality improves models, decisions, compliance, and users’ trust across projects.
+
+- Preprocessing prepares features for algorithms: tidy structure, standardized formats, sensible scaling, and encodings. 
+
+- It reduces spurious patterns, improves comparability, and clarifies assumptions for auditors and stakeholders.
+]
+.panel[
+.panel-name[BCP-2]
+## Start with structure
+- Adopt tidy data: each variable forms a column, each observation forms a row, and each observational unit forms a table. 
+
+- Tidy structure simplifies transformation, modeling, and visualization workflows.
+
+- Create a lightweight data dictionary defining fields, types, allowed values, keys, and units. 
+
+- Enforce constraints programmatically to catch violations early before analysis or modeling begins.
+
+- Use schema validation tools to automate checks on data structure, types, and constraints during ingestion and transformation.
+
+]
+
+.panel[
+.panel-name[BCP-3]
+## Profile and validate early
+
+- Run profiling: data types, unique counts, value ranges, distributions, empty strings versus nulls, duplicates, inconsistent formats, and suspicious timestamps. 
+
+- Save summaries for repeatable quality reporting.
+
+- Automate validation with rules and checks: required columns, referential integrity, allowed domains, regex formats, and cross-field relationships. 
+
+- Integrate validation into pipelines with visible pass or fail outcomes.
+
+]
+
+.panel[
+.panel-name[BCP-4]
+## Missingness - Basics
+- Diagnose missingness patterns: visualize gaps, tabulate counts by variable/time/group, and test for randomness (MCAR, MAR, NMAR).
+
+- Mechanism guides whether deletion, imputation, or sensitivity analysis is appropriate.
+
+- Investigate patterns by variable, time, and group. 
+
+- Compare distributions between missing and observed subsets; document suspected mechanism and assumptions before choosing handling methods for analysis or forecasting.
+
+
+- Always assess how different handling methods affect results and document decisions transparently.
+
+
+]
+
+.panel[
+.panel-name[BCP-5]
+## Imputation — practical choices
+- Prefer multiple imputation when feasible to reflect uncertainty. 
+
+- MICE iteratively imputes each incomplete variable with models using other variables, then combines estimates across multiple completed datasets.
+
+- For quick baselines, start simple: domain‑aware constants, mean or median for continuous features, and most frequent for categories. Record decisions and revisit once modeling reveals remaining bias.
+
+
+]
+.panel[
+.panel-name[BCP-6]
+## Standardize and parse fields
+
+- Normalize date and time formats, time zones, names, and addresses. Convert units to canonical systems; store both original and standardized forms to keep lineage and support audits.
+
+- Clean categorical values: trim whitespace, harmonize case, map synonyms, and retire deprecated codes cleanly. 
+
+- Prefer controlled vocabularies and central reference tables to minimize drift across systems.
+]
+
+.panel[
+
+.panel-name[BCP-7]
+## Deduplication and entity resolution
+
+- Identify duplicate records lacking unique IDs using probabilistic record linkage. 
+
+- Compare standardized components, compute match probabilities, and review ambiguous cases with domain experts before merging.
+
+- Document linkage thresholds, clerical review procedures, and error rates. 
+
+- Keep linkage keys and change logs so future analysts can reproduce matches and understand any retractions or merges performed.
+
+
+]
+.panel[
+
+.panel-name[BCP-8]
+## Outliers and robust scaling
+- Before scaling, inspect for extreme values. 
+
+- Standard scaling can be distorted by outliers; robust scaling uses medians and interquartile ranges, reducing undue influence from heavy tails.
+
+- Apply transformations when needed: logarithms, Box‑Cox, or Yeo‑Johnson to stabilize variance and reduce skew. 
+
+- Re‑evaluate distributions and model residuals to confirm transformations actually help.
+
+
+
+]
+]
+---
+# Basics of Cleaning and Preprocessing(BCP)
+&lt;div style= "font-size: 24px;"&gt;
+.panelset[
+.panel[
+.panel-name[BCP-9]
+## Encode categorical variables
+
+- Use one‑hot encoding for nominal categories; handle unseen categories gracefully during inference. 
+
+- For ordinal variables, preserve order with ordinal encoding or monotonic constraints in appropriate models.
+
+- Avoid target leakage with target encoding: fit encoders using training folds only, with smoothing. Prefer pipelines that encapsulate encoders to ensure identical logic during validation and production.
+
+
+]
+
+.panel[
+.panel-name[BCP-10]
+## Scale and normalize numerics
+
+- Standardize features to zero mean and unit variance when algorithms assume comparable scales. 
+
+- For bounded features or sparse data, consider min–max scaling or unit‑norm normalization thoughtfully.
+Choose scalers based on data properties. 
+
+- Use robust scalers under outliers; verify algorithm sensitivity through ablations. 
+
+- Always fit scalers on training data only to prevent information leakage.
+
+
+
+]
+
+.panel[
+.panel-name[BCP-11]
+## Split early; prevent leakage
+
+- Always split train, validation, and test before heavy preprocessing. 
+
+- Fit imputers, scalers, and encoders only on training folds; transform validation and test with the fitted transformers.
+
+- Use pipelines and column transformers to bundle steps. 
+
+-  This keeps preprocessing consistent, avoids accidental leakage, and simplifies deployment by shipping one reproducible, versioned artifact.
+
+
+
+
+]
+
+.panel[
+.panel-name[BCP-12]
+## Documentation and reproducibility
+
+- Version raw data and processed outputs; log parameters, random seeds, and software versions.
+
+- Store profiling reports and validation results to support audits and future troubleshooting.
+
+- Attach short data‑quality summaries to analysis outputs: remaining missingness, imputations used, transformations applied, and known limitations. 
+
+- Clear documentation builds trust and speeds later reuse.
+
+
+
+
+
+]
+
+
+.panel[
+.panel-name[BCP-13]
+## Documentation and reproducibility
+
+- Re‑run validation after preprocessing to confirm constraints still hold. 
+
+- Check joins, totals, duplicates, and descriptive statistics against expectations before training final models or publishing results.
+
+- Package pipelines, metadata, and reference tables together. 
+
+- Provide a quick‑start script or notebook that executes preprocessing end‑to‑end, proving the steps are automated, repeatable, and portable.
+
+]
+]
+
+---
+# Ethics, Privacy, Bias &amp; Fairness in Data Work
+&lt;div style= "font-size: 26px;"&gt;
+--
+
+### Why Ethics Matter in Data Work
+
+- Ethical data practices ensure respect for individuals, communities, and societal values throughout the data lifecycle.
+
+--
+- Data decisions affect people’s opportunities, rights, and safety. 
+
+--
+
+- Ethical guardrails prevent avoidable harm, support trust, and keep projects aligned with institutional missions and societal expectations.
+
+--
+
+- Unethical practice risks discrimination, privacy breaches, reputational damage, regulatory penalties, and model failure at deployment. 
+
+--
+
+- Responsible design is cheaper than emergency remediation after incidents.
+
+
+---
+# Foundational Ethical Principles
+&lt;div style= "font-size: 30px;"&gt;
+
+--
+
+- Respect for persons: informed, meaningful choice and transparency. 
+
+--
+
+- Beneficence: maximize benefits, minimize harms. Justice: fair distribution of risks and benefits across groups and communities.
+
+--
+
+- Context matters. The same technique can be helpful or harmful depending on who is affected, how results are used, and the availability of meaningful recourse mechanisms.
+
+
+---
+# Privacy Principles you must Apply
+&lt;div style= "font-size: 30px;"&gt;
+
+--
+
+- Lawfulness, fairness, and transparency; purpose limitation; data minimisation; accuracy; storage limitation; integrity and confidentiality; accountability. 
+
+--
+
+- These principles underpin modern privacy regulation and practical governance activities.
+
+--
+
+- Operationalise principles through records of processing, clear notices, lawful bases, access controls, training, and periodic reviews. 
+
+- Treat privacy as a continuous process rather than a one‑time compliance exercise.
+
+---
+# Addressing Bias and Ensuring Fairness
+&lt;div style= "font-size: 30px;"&gt;
+
+--
+
+- Bias arises from data collection, labeling, modeling choices, and deployment contexts.
+
+--
+
+- Identify sensitive attributes and assess disparate impacts across groups.
+
+--
+
+- Mitigate bias through balanced sampling, fairness-aware algorithms, and post-hoc adjustments.
+
+--
+- Engage diverse stakeholders to define fairness criteria and validate outcomes.
+
+--
+
+- Monitor deployed models for ongoing fairness and retrain as needed.
+
+--
+- Ethical data work is an ongoing commitment requiring vigilance, reflection, and adaptation as contexts evolve.
+    </textarea>
+<style data-target="print-only">@media screen {.remark-slide-container{display:block;}.remark-slide-scaler{box-shadow:none;}}</style>
+<script src="https://remarkjs.com/downloads/remark-latest.min.js"></script>
+<script>var slideshow = remark.create({
+  "highlightStyle": "solarized-light",
+  "highlightLanguage": ["r", "css", "yaml"],
+  "highlightLines": true,
+  "countIncrementalSlides": false,
+  "ratio": "16:9",
+  "slideNumberFormat": "<div class=\"slide-number\" style=\"position: absolute; bottom: 1em; right: 2em; font-size: 0.9em; color: #999;\">\n  %current% / %total%\n</div>"
+});
+if (window.HTMLWidgets) slideshow.on('afterShowSlide', function (slide) {
+  window.dispatchEvent(new Event('resize'));
+});
+(function(d) {
+  var s = d.createElement("style"), r = d.querySelector(".remark-slide-scaler");
+  if (!r) return;
+  s.type = "text/css"; s.innerHTML = "@page {size: " + r.style.width + " " + r.style.height +"; }";
+  d.head.appendChild(s);
+})(document);
+
+(function(d) {
+  var el = d.getElementsByClassName("remark-slides-area");
+  if (!el) return;
+  var slide, slides = slideshow.getSlides(), els = el[0].children;
+  for (var i = 1; i < slides.length; i++) {
+    slide = slides[i];
+    if (slide.properties.continued === "true" || slide.properties.count === "false") {
+      els[i - 1].className += ' has-continuation';
+    }
+  }
+  var s = d.createElement("style");
+  s.type = "text/css"; s.innerHTML = "@media print { .has-continuation { display: none; } }";
+  d.head.appendChild(s);
+})(document);
+// delete the temporary CSS (for displaying all slides initially) when the user
+// starts to view slides
+(function() {
+  var deleted = false;
+  slideshow.on('beforeShowSlide', function(slide) {
+    if (deleted) return;
+    var sheets = document.styleSheets, node;
+    for (var i = 0; i < sheets.length; i++) {
+      node = sheets[i].ownerNode;
+      if (node.dataset["target"] !== "print-only") continue;
+      node.parentNode.removeChild(node);
+    }
+    deleted = true;
+  });
+})();
+// add `data-at-shortcutkeys` attribute to <body> to resolve conflicts with JAWS
+// screen reader (see PR #262)
+(function(d) {
+  let res = {};
+  d.querySelectorAll('.remark-help-content table tr').forEach(tr => {
+    const t = tr.querySelector('td:nth-child(2)').innerText;
+    tr.querySelectorAll('td:first-child .key').forEach(key => {
+      const k = key.innerText;
+      if (/^[a-z]$/.test(k)) res[k] = t;  // must be a single letter (key)
+    });
+  });
+  d.body.setAttribute('data-at-shortcutkeys', JSON.stringify(res));
+})(document);
+(function() {
+  "use strict"
+  // Replace <script> tags in slides area to make them executable
+  var scripts = document.querySelectorAll(
+    '.remark-slides-area .remark-slide-container script'
+  );
+  if (!scripts.length) return;
+  for (var i = 0; i < scripts.length; i++) {
+    var s = document.createElement('script');
+    var code = document.createTextNode(scripts[i].textContent);
+    s.appendChild(code);
+    var scriptAttrs = scripts[i].attributes;
+    for (var j = 0; j < scriptAttrs.length; j++) {
+      s.setAttribute(scriptAttrs[j].name, scriptAttrs[j].value);
+    }
+    scripts[i].parentElement.replaceChild(s, scripts[i]);
+  }
+})();
+(function() {
+  var links = document.getElementsByTagName('a');
+  for (var i = 0; i < links.length; i++) {
+    if (/^(https?:)?\/\//.test(links[i].getAttribute('href'))) {
+      links[i].target = '_blank';
+    }
+  }
+})();
+// adds .remark-code-has-line-highlighted class to <pre> parent elements
+// of code chunks containing highlighted lines with class .remark-code-line-highlighted
+(function(d) {
+  const hlines = d.querySelectorAll('.remark-code-line-highlighted');
+  const preParents = [];
+  const findPreParent = function(line, p = 0) {
+    if (p > 1) return null; // traverse up no further than grandparent
+    const el = line.parentElement;
+    return el.tagName === "PRE" ? el : findPreParent(el, ++p);
+  };
+
+  for (let line of hlines) {
+    let pre = findPreParent(line);
+    if (pre && !preParents.includes(pre)) preParents.push(pre);
+  }
+  preParents.forEach(p => p.classList.add("remark-code-has-line-highlighted"));
+})(document);</script>
+
+<script>
+slideshow._releaseMath = function(el) {
+  var i, text, code, codes = el.getElementsByTagName('code');
+  for (i = 0; i < codes.length;) {
+    code = codes[i];
+    if (code.parentNode.tagName !== 'PRE' && code.childElementCount === 0) {
+      text = code.textContent;
+      if (/^\\\((.|\s)+\\\)$/.test(text) || /^\\\[(.|\s)+\\\]$/.test(text) ||
+          /^\$\$(.|\s)+\$\$$/.test(text) ||
+          /^\\begin\{([^}]+)\}(.|\s)+\\end\{[^}]+\}$/.test(text)) {
+        code.outerHTML = code.innerHTML;  // remove <code></code>
+        continue;
+      }
+    }
+    i++;
+  }
+};
+slideshow._releaseMath(document);
+</script>
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+(function () {
+  var script = document.createElement('script');
+  script.type = 'text/javascript';
+  script.src  = 'https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-MML-AM_CHTML';
+  if (location.protocol !== 'file:' && /^https?:/.test(script.src))
+    script.src  = script.src.replace(/^https?:/, '');
+  document.getElementsByTagName('head')[0].appendChild(script);
+})();
+</script>
+  </body>
+</html>
